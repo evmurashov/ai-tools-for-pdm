@@ -39,14 +39,16 @@
               <time id="current-date" datetime="{{CURRENT_DATE_ISO}}">{{CURRENT_DATE}}</time>
             </span>
           </div>
-          <button class="calendar-control" id="calendar-button" type="button" aria-label="Выберите дату прогулки">
-            <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="3"></rect>
-              <path d="M16 3v4M8 3v4M3 10h18"></path>
-              <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path>
-            </svg>
+          <div class="calendar-control">
+            <button id="calendar-button" type="button" aria-label="Выберите дату прогулки">
+              <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                <path d="M16 3v4M8 3v4M3 10h18"></path>
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path>
+              </svg>
+            </button>
             <input class="calendar-input" id="walk-date" type="date" value="{{CURRENT_DATE_ISO}}" aria-label="Выберите дату прогулки">
-          </button>
+          </div>
         </div>
 
         <div class="slot-list" aria-label="Слоты прогулок">

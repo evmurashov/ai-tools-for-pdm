@@ -1,5 +1,6 @@
 (function () {
   const dateInput = document.querySelector('#walk-date');
+  const calendarButton = document.querySelector('#calendar-button');
   const dateLabel = document.querySelector('#current-date');
   const slotList = document.querySelector('.slot-list');
   const bookingModal = document.querySelector('#booking-modal');
@@ -11,6 +12,18 @@
   const feedingName = document.querySelector('#feeding-name');
   const feedingTime = document.querySelector('#feeding-time');
   let selectedSlot = null;
+
+  calendarButton.addEventListener('click', () => {
+    try {
+      if (typeof dateInput.showPicker === 'function') {
+        dateInput.showPicker();
+      } else {
+        dateInput.click();
+      }
+    } catch {
+      dateInput.click();
+    }
+  });
 
   function formatDate(dateString) {
     return new Intl.DateTimeFormat('ru-RU', {

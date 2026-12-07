@@ -51,6 +51,10 @@ function isValidDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+function isToday(value) {
+  return value === getMoscowDate();
+}
+
 function readJson(request) {
   return new Promise((resolve, reject) => {
     let body = '';
@@ -75,8 +79,8 @@ function readJson(request) {
 async function handleApi(request, response, url) {
   if (request.method === 'GET' && url.pathname === '/api/state') {
     const walkDate = url.searchParams.get('date') || getMoscowDate();
-    if (!isValidDate(walkDate)) {
-      sendJson(response, 400, { message: 'Некорректная дата.' });
+    if (!isValidDate(walkDate) || !isToday(walkDate)) {
+      sendJson(response, 400, { message: 'Прогулки доступны только на текущую дату.' });
       return true;
     }
     sendJson(response, 200, { date: walkDate, ...getState(walkDate) });
@@ -89,7 +93,11 @@ async function handleApi(request, response, url) {
       const walkDate = String(body.date || '');
       const slotTime = String(body.slotTime || '');
       const employeeName = String(body.employeeName || '').trim();
-      if (!isValidDate(walkDate) || !slotTimes.includes(slotTime) || !employeeName) {
+      if (!isValidDate(walkDate) || !isToday(walkDate) || !slotTimes.includes(slotTime) || !employeeName) {
+        if (isValidDate(walkDate) && !isToday(walkDate)) {
+          sendJson(response, 400, { message: 'Запись доступна только на текущую дату.' });
+          return true;
+        }
         sendJson(response, 400, { message: 'Укажите дату, слот и непустое ФИО.' });
         return true;
       }

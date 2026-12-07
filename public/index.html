@@ -47,7 +47,7 @@
                 <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path>
               </svg>
             </button>
-            <input class="calendar-input" id="walk-date" type="date" value="{{CURRENT_DATE_ISO}}" aria-label="Выберите дату прогулки">
+            <input class="calendar-input" id="walk-date" type="date" value="{{CURRENT_DATE_ISO}}" min="{{CURRENT_DATE_ISO}}" max="{{CURRENT_DATE_ISO}}" aria-label="Выберите дату прогулки">
           </div>
         </div>
 
@@ -95,8 +95,10 @@
       const dateInput = document.querySelector('#walk-date');
       const dateLabel = document.querySelector('#current-date');
       const today = new Date();
-      const isoDate = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
-      const formattedDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(today);
+      const moscowParts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Moscow', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(today);
+      const moscowDate = Object.fromEntries(moscowParts.map(({ type, value }) => [type, value]));
+      const isoDate = `${moscowDate.year}-${moscowDate.month}-${moscowDate.day}`;
+      const formattedDate = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(today);
 
       dateInput.value = isoDate;
       dateLabel.dateTime = isoDate;
